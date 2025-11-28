@@ -1,0 +1,35 @@
+import React, { useState } from "react";
+
+export default function App() {
+  const students = [
+    { name: "Rahul", roll: "101" },
+    { name: "Priya", roll: "102" },
+    { name: "Kiran", roll: "103" },
+    { name: "Asha", roll: "104" },
+  ];
+
+  const [q, setQ] = useState("");
+
+  return (
+    <div>
+      <h2>Student Search</h2>
+
+      <input
+        placeholder="Search by name or roll"
+        value={q}
+        onChange={(e) => setQ(e.target.value)}
+      />
+
+      {students
+        .filter((s) =>
+          s.name.toLowerCase().includes(q.toLowerCase()) ||
+          s.roll.includes(q)
+        )
+        .map((s) => (
+          <p key={s.roll}>
+            {s.name} - {s.roll}
+          </p>
+        ))}
+    </div>
+  );
+}
